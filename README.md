@@ -12,7 +12,7 @@ Live: https://shogi.hexchaos.workers.dev
 - `server/` Cloudflare Worker + one Durable Object (`Lobby`): player list, challenges, games with server clocks and move checking, reconnect, Elo.
 - `tools/` tests and generators: `node tools/run.mjs test_rules` (perft and special rules), `node tools/run.mjs gen_tsume 240` (makes `src/gen/tsume.json`),
   `node tools/online_test.mjs` (two browsers against `wrangler dev --port 8788 --local`), `node tools/shot.mjs <name> <w> <h> tools/s_*.js` (screenshots).
-- Deploy: `powershell -File deploy.ps1 -Msg "..."` (build, `wrangler deploy`, commit, push).
+- Deploy: push to `main`; Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy --config server/wrangler.toml`.
 
 
 ## Licence
